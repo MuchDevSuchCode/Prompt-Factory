@@ -510,6 +510,7 @@ dialog::backdrop { background: rgba(10, 16, 22, 0.55); }
   align-items: center;
 }
 .settings-grid label { font-size: 13px; color: var(--text-dim); }
+.settings-grid > * { min-width: 0; }
 
 .model-row {
   display: flex;

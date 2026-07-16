@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prompt Factory — AI-powered prompt generation. A cross-platform desktop app that turns plain-language ideas into expertly engineered prompts for 20 popular AI tools, using local LLMs or cloud APIs." />
+  <title>Prompt Factory — AI-Powered Prompt Generation</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="nav-brand" href="#top">
+      <img src="images/logo.png" alt="" width="36" height="36" />
+      <span>Prompt Factory</span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#providers">Providers</a></li>
+      <li><a href="#get-started">Get Started</a></li>
+      <li><a class="nav-cta" href="https://github.com/MuchDevSuchCode/Prompt-Factory">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <img class="hero-logo" src="images/logo.png" alt="Prompt Factory logo" width="140" height="140" />
+        <h1>Prompt Factory</h1>
+        <p class="tagline">AI-Powered Prompt Generation</p>
+        <p class="lede">
+          Describe what you want in plain language — Prompt Factory engineers the
+          perfect prompt for <strong>Midjourney, ComfyUI, Suno, Sora, Claude Code</strong>
+          and 15 more tools, using your own local LLM or a cloud API.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#get-started">Get Started</a>
+          <a class="btn btn-ghost" href="https://github.com/MuchDevSuchCode/Prompt-Factory">View on GitHub</a>
+        </div>
+        <p class="hero-platforms">Windows &nbsp;·&nbsp; macOS &nbsp;·&nbsp; Linux</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="images/screenshot-dark.png" alt="Prompt Factory generating a Midjourney prompt in dark theme" loading="eager" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Everything you need to craft great prompts</h2>
+      <div class="grid features-grid">
+        <article class="card">
+          <div class="card-icon">🏭</div>
+          <h3>20 target services</h3>
+          <p>Hand-tuned prompt-engineering templates for image, video, music, voice, 3D, and coding tools — each one fluent in that tool's exact syntax and conventions.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🖥️</div>
+          <h3>Local inference first</h3>
+          <p>Works out of the box with Ollama, LM Studio, and llama.cpp server. Your ideas never leave your network — perfect for private or offline workflows.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">☁️</div>
+          <h3>Cloud APIs too</h3>
+          <p>Claude (Anthropic), GPT (OpenAI), and Gemini (Google) with live model-list fetching and one-click connection testing.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Streaming output</h3>
+          <p>Prompts stream in token by token with a stop button, a retry action, and a detail-level dial from concise to detailed.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🗂️</div>
+          <h3>Prompt library</h3>
+          <p>Save your best results, copy or re-export them any time, and export the whole library as JSON for backup or sharing.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🌗</div>
+          <h3>Light &amp; dark themes</h3>
+          <p>A clean, professional interface that follows your OS theme by default — plus a status bar with hostname, provider, model, and live connection state.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Screenshots ===== -->
+  <section id="screenshots" class="section section-alt">
+    <div class="container">
+      <h2>Screenshots</h2>
+      <div class="grid shots-grid">
+        <figure>
+          <img src="images/screenshot-dark.png" alt="Dark theme: generated Midjourney prompt with copy, save, export and retry actions" loading="lazy" />
+          <figcaption>Dark theme — streaming a Midjourney prompt from a local llama.cpp server</figcaption>
+        </figure>
+        <figure>
+          <img src="images/screenshot-light.png" alt="Light theme with the Suno service selected" loading="lazy" />
+          <figcaption>Light theme — 20 services grouped and searchable</figcaption>
+        </figure>
+        <figure>
+          <img src="images/screenshot-library.png" alt="Prompt library with a saved prompt" loading="lazy" />
+          <figcaption>Prompt library — save, copy, export, or delete past results</figcaption>
+        </figure>
+        <figure>
+          <img src="images/screenshot-settings.png" alt="Settings dialog with provider, server URL and model selection" loading="lazy" />
+          <figcaption>Settings — pick a provider, fetch models, test the connection</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2>Supported services</h2>
+      <p class="section-lede">Every service gets a specialist prompt template — negative prompts for Stable Diffusion, structure tags for Suno, camera language for Runway, voice settings for Chatterbox TTS, and more.</p>
+      <div class="grid services-grid">
+        <article class="card">
+          <h3>🎨 Image</h3>
+          <ul>
+            <li>Midjourney</li><li>Nano Banana (Gemini)</li><li>DALL·E / GPT Image</li>
+            <li>Stable Diffusion</li><li>ComfyUI</li><li>FLUX</li><li>Ideogram</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🎬 Video</h3>
+          <ul>
+            <li>Sora</li><li>Runway</li><li>Kling AI</li>
+            <li>Luma Dream Machine</li><li>Pika</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🎵 Audio &amp; Music</h3>
+          <ul>
+            <li>Suno</li><li>Udio</li><li>ElevenLabs</li><li>Chatterbox TTS</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🧊 3D</h3>
+          <ul>
+            <li>Meshy</li><li>Tripo AI</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🤖 Code &amp; Chat</h3>
+          <ul>
+            <li>Claude Code</li><li>ChatGPT / GPT</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Providers ===== -->
+  <section id="providers" class="section section-alt">
+    <div class="container">
+      <h2>Inference providers</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Provider</th><th>Type</th><th>Default endpoint</th><th>Requires</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ollama</td><td>Local</td><td><code>http://localhost:11434</code></td><td><code>ollama serve</code> running</td></tr>
+            <tr><td>LM Studio</td><td>Local</td><td><code>http://localhost:1234/v1</code></td><td>Local server enabled</td></tr>
+            <tr><td>llama.cpp</td><td>Local</td><td><code>http://localhost:8080/v1</code></td><td><code>llama-server</code> running</td></tr>
+            <tr><td>Claude (Anthropic)</td><td>Cloud</td><td>api.anthropic.com</td><td>API key</td></tr>
+            <tr><td>GPT (OpenAI)</td><td>Cloud</td><td>api.openai.com</td><td>API key</td></tr>
+            <tr><td>Gemini (Google)</td><td>Cloud</td><td>aistudio.google.com</td><td>API key</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Local servers can live anywhere on your LAN — just point the Server URL at the machine that hosts your models.</p>
+    </div>
+  </section>
+
+  <!-- ===== Get started ===== -->
+  <section id="get-started" class="section">
+    <div class="container narrow">
+      <h2>Get started</h2>
+      <ol class="steps">
+        <li>
+          <h3>Clone &amp; run</h3>
+          <pre><code>git clone https://github.com/MuchDevSuchCode/Prompt-Factory.git
+cd Prompt-Factory
+npm install
+npm start</code></pre>
+          <p>Requires <a href="https://nodejs.org/">Node.js</a> 20+.</p>
+        </li>
+        <li>
+          <h3>Connect a provider</h3>
+          <p>Open <strong>⚙️ Settings</strong>, pick a provider, fetch the model list with 🔄, choose a model, and hit <strong>Test connection</strong> — the status dot turns green when you're good to go.</p>
+        </li>
+        <li>
+          <h3>Generate</h3>
+          <p>Pick a service, describe your idea, press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, and copy the engineered prompt into your favorite tool.</p>
+        </li>
+        <li>
+          <h3>Build installers (optional)</h3>
+          <pre><code>npm run dist:win     # Windows installer
+npm run dist:mac     # macOS DMG
+npm run dist:linux   # AppImage + deb</code></pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="" width="32" height="32" />
+      <span>Prompt Factory</span>
+    </div>
+    <p>MIT licensed · <a href="https://github.com/MuchDevSuchCode/Prompt-Factory">Source on GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
