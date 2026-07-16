@@ -110,7 +110,80 @@ function updateGenerateEnabled() {
 function showView(name) {
   $('#view-generator').hidden = name !== 'generator';
   $('#view-library').hidden = name !== 'library';
+  $('#view-browser').hidden = name !== 'browser';
   if (name === 'library') renderLibrary();
+  if (name === 'browser') renderBrowser();
+}
+
+/* ---------------- Service browser ---------------- */
+
+let browserSort = 'category'; // 'category' | 'alpha'
+
+function browserMatches() {
+  const q = $('#browser-search').value.trim().toLowerCase();
+  return SERVICES.filter(
+    (s) =>
+      !q ||
+      s.name.toLowerCase().includes(q) ||
+      s.category.toLowerCase().includes(q) ||
+      s.blurb.toLowerCase().includes(q)
+  );
+}
+
+function browserCard(s) {
+  const card = document.createElement('button');
+  card.className = 'svc-card' + (state.service?.id === s.id ? ' active' : '');
+  card.title = `Use ${s.name}`;
+
+  const icon = document.createElement('div');
+  icon.className = 'svc-card-icon';
+  icon.textContent = s.icon;
+  const name = document.createElement('div');
+  name.className = 'svc-card-name';
+  name.textContent = s.name;
+  const cat = document.createElement('div');
+  cat.className = 'svc-card-cat';
+  cat.textContent = s.category;
+  const blurb = document.createElement('div');
+  blurb.className = 'svc-card-blurb';
+  blurb.textContent = s.blurb;
+
+  card.append(icon, name, cat, blurb);
+  card.addEventListener('click', () => selectService(s.id));
+  return card;
+}
+
+function renderBrowser() {
+  const grid = $('#browser-grid');
+  grid.innerHTML = '';
+  const matches = browserMatches();
+  $('#browser-count').textContent = `(${matches.length} of ${SERVICES.length})`;
+  $('#sort-category').classList.toggle('active', browserSort === 'category');
+  $('#sort-alpha').classList.toggle('active', browserSort === 'alpha');
+
+  if (!matches.length) {
+    grid.innerHTML = '<div class="no-results">No services match your search.</div>';
+    return;
+  }
+
+  if (browserSort === 'alpha') {
+    for (const s of [...matches].sort((a, b) => a.name.localeCompare(b.name))) {
+      grid.appendChild(browserCard(s));
+    }
+  } else {
+    const byCat = new Map();
+    for (const s of matches) {
+      if (!byCat.has(s.category)) byCat.set(s.category, []);
+      byCat.get(s.category).push(s);
+    }
+    for (const [cat, items] of byCat) {
+      const label = document.createElement('div');
+      label.className = 'browser-cat';
+      label.textContent = `${cat} (${items.length})`;
+      grid.appendChild(label);
+      for (const s of items) grid.appendChild(browserCard(s));
+    }
+  }
 }
 
 /* ---------------- Generation ---------------- */
@@ -435,6 +508,15 @@ function bindEvents() {
   $('#btn-library').addEventListener('click', () => showView('library'));
   $('#btn-close-library').addEventListener('click', () => showView('generator'));
   $('#btn-export-library').addEventListener('click', exportLibrary);
+
+  $('#btn-browse').addEventListener('click', () => {
+    showView('browser');
+    $('#browser-search').focus();
+  });
+  $('#btn-close-browser').addEventListener('click', () => showView('generator'));
+  $('#browser-search').addEventListener('input', renderBrowser);
+  $('#sort-category').addEventListener('click', () => { browserSort = 'category'; renderBrowser(); });
+  $('#sort-alpha').addEventListener('click', () => { browserSort = 'alpha'; renderBrowser(); });
 
   $('#btn-settings').addEventListener('click', openSettings);
   $('#set-provider').addEventListener('change', (e) => {

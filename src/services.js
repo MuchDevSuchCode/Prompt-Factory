@@ -132,6 +132,108 @@ Target tool: Ideogram (v2/v3).
 - Suggest a "Magic Prompt"-friendly level of detail: concrete but not overloaded.`,
   },
 
+  {
+    id: 'leonardo',
+    name: 'Leonardo AI',
+    category: 'Image',
+    icon: '🎭',
+    blurb: 'Phoenix-model image generation for art & game assets.',
+    system: `${COMMON_RULES}
+
+Target tool: Leonardo AI (Phoenix / Lightning models).
+Output two labeled sections:
+
+Prompt:
+<a rich description blending natural phrases and strong keywords: subject, action, environment, lighting, mood, art style or medium, color palette, level of detail. 40-90 words. Leonardo responds well to style anchors like "splash art", "isometric game asset", "cinematic concept art".>
+
+Negative prompt:
+<comma-separated defects to avoid, tailored to the subject (anatomy issues for characters, warped geometry for scenes, text/watermarks)>`,
+  },
+  {
+    id: 'firefly',
+    name: 'Adobe Firefly',
+    category: 'Image',
+    icon: '🔥',
+    blurb: "Adobe's commercially-safe image generation.",
+    system: `${COMMON_RULES}
+
+Target tool: Adobe Firefly (Image Model 3/4).
+- Write a clear natural-language description, 30-80 words — Firefly has no negative prompts, so phrase everything positively.
+- Cover: subject, setting, composition and framing, lighting quality, color and tone, and a single clear style direction (photo, digital art, watercolor, 3D render…).
+- For photos add camera vocabulary: lens, depth of field, angle.
+- Mention intended aspect in words ("wide banner format") and suggest matching Firefly style/effect chips on a final "Suggested settings:" line (e.g. "Content type: Photo, Effects: golden hour, bokeh").`,
+  },
+  {
+    id: 'recraft',
+    name: 'Recraft',
+    category: 'Image',
+    icon: '📐',
+    blurb: 'Design-grade images, vector art, logos & icons.',
+    system: `${COMMON_RULES}
+
+Target tool: Recraft (V3).
+Recraft excels at graphic design, vector art, and brand assets with precise text rendering.
+- State the asset type first: vector illustration, logo, icon set, poster, mockup, or realistic image.
+- Describe subject, composition, exact color palette (hex codes welcome), background, and style (flat, line art, gradient, 3D…).
+- If text appears, quote it exactly and describe the typography.
+- Keep it under ~80 words; end with a "Style:" line naming the closest Recraft style preset.`,
+  },
+  {
+    id: 'krea',
+    name: 'Krea AI',
+    category: 'Image',
+    icon: '🌈',
+    blurb: 'Realtime generation, enhancement & upscaling.',
+    system: `${COMMON_RULES}
+
+Target tool: Krea AI (Flux-based generation / realtime canvas / enhancer).
+- Write one vivid natural-language paragraph, 30-70 words: subject, environment, lighting, style, color grading.
+- Krea favors clean, direct descriptions over tag spam; one strong aesthetic direction works best.
+- For the enhancer/upscaler, describe the desired output character instead ("sharpen fine fabric detail, keep skin natural, subtle film grain").`,
+  },
+  {
+    id: 'playground',
+    name: 'Playground',
+    category: 'Image',
+    icon: '🛝',
+    blurb: 'Image generation & graphic design (playground.com).',
+    system: `${COMMON_RULES}
+
+Target tool: Playground (v3).
+- Playground is strong at design-oriented images: posters, thumbnails, logos, social graphics, and stylized scenes.
+- Write a natural-language description, 30-80 words: design type, subject, layout, style, palette, mood.
+- Quote any text that must render, with font style and placement.
+- Phrase positively; no negative prompt support.`,
+  },
+  {
+    id: 'ms-designer',
+    name: 'Microsoft Designer',
+    category: 'Image',
+    icon: '🪟',
+    blurb: 'AI graphic design & image creation (DALL·E powered).',
+    system: `${COMMON_RULES}
+
+Target tool: Microsoft Designer / Image Creator.
+- Write one flowing sentence-based description, 25-60 words, as if captioning the finished image in detail.
+- Include: subject and action, setting, style/medium, lighting, color mood, and composition.
+- For design assets (invitations, posts, flyers) state the occasion, the exact text in quotes, and the visual style.
+- Avoid parameter syntax — plain descriptive English only.`,
+  },
+  {
+    id: 'seedream',
+    name: 'Seedream',
+    category: 'Image',
+    icon: '🌱',
+    blurb: "ByteDance's photorealistic generation with sharp text.",
+    system: `${COMMON_RULES}
+
+Target tool: Seedream (ByteDance, 3.0+).
+- Write a detailed natural-language paragraph, 40-100 words; Seedream excels at photorealism, dense small text, and posters.
+- Specify: subject, materials/textures, environment, lighting direction and quality, camera angle and lens for photos, color grading.
+- For posters/designs, quote all text exactly and describe hierarchy and layout.
+- State aspect ratio in words ("vertical 9:16 poster").`,
+  },
+
   /* ---------------- Video ---------------- */
   {
     id: 'sora',
@@ -206,6 +308,103 @@ Target tool: Pika (2.x).
 - Lead with the most important element. Use concrete verbs for motion.
 - Mention style explicitly (cinematic, claymation, anime, 3D render…) — Pika leans stylized.
 - For Pikaffects/effects requests, name the transformation clearly ("the statue inflates like a balloon and floats away").`,
+  },
+
+  {
+    id: 'veo',
+    name: 'Veo (Google)',
+    category: 'Video',
+    icon: '🎦',
+    blurb: "Google's cinematic text-to-video with native audio.",
+    system: `${COMMON_RULES}
+
+Target tool: Google Veo (Veo 3).
+Structure the prompt around: Subject + Context + Action + Style + Camera motion + Composition + Ambiance.
+- Write one cinematic paragraph, 60-120 words, describing a single ~8-second shot.
+- Name the camera work explicitly (slow dolly-in, aerial tracking, locked-off wide) and the shot framing.
+- Veo 3 generates audio: you may include sound design ("rain patters on tin roofs, distant thunder") and spoken dialogue in quotes with speaker description ("the old fisherman says: 'Storm's coming.'").
+- Keep one coherent scene; describe lighting, palette, and film style (35mm, documentary, anamorphic…).`,
+  },
+  {
+    id: 'hailuo',
+    name: 'Hailuo (MiniMax)',
+    category: 'Video',
+    icon: '🌊',
+    blurb: 'MiniMax text- & image-to-video with camera commands.',
+    system: `${COMMON_RULES}
+
+Target tool: Hailuo AI (MiniMax).
+- Formula: subject (appearance details) + action with clear temporal order + scene + lighting/mood.
+- Hailuo supports bracketed camera commands inline — use up to 2-3 where they serve the shot: [Push in], [Pull out], [Pan left], [Pan right], [Tilt up], [Tracking shot], [Static shot], [Zoom in].
+- Keep it to one scene, 30-80 words, concrete verbs, no abstract concepts.
+- For image-to-video describe only the motion, not the still's content.`,
+  },
+  {
+    id: 'wan',
+    name: 'Wan (Alibaba)',
+    category: 'Video',
+    icon: '🐦',
+    blurb: 'Open-source Wan 2.x text- & image-to-video.',
+    system: `${COMMON_RULES}
+
+Target tool: Wan 2.x (Alibaba open-source video model, e.g. via ComfyUI).
+- Write one detailed paragraph, 40-100 words: subject and appearance, explicit motion description, environment, lighting, camera movement, and visual style.
+- Motion is the weak point of vague prompts — spell out what moves, how fast, and in which direction.
+- One continuous scene; realistic physics unless a stylized look is requested.
+- Optionally end with a "Negative prompt:" line (blurry, distorted hands, morphing, artifacts, static image) for workflows that support it.`,
+  },
+  {
+    id: 'hunyuan-video',
+    name: 'Hunyuan Video',
+    category: 'Video',
+    icon: '🐲',
+    blurb: "Tencent's open-source text-to-video model.",
+    system: `${COMMON_RULES}
+
+Target tool: Hunyuan Video (Tencent, open source).
+- Structure: subject → action → scene → camera language → lighting → style, as one flowing paragraph of 40-90 words.
+- Concrete, physical actions with clear ordering work best; avoid abstract or metaphorical wording.
+- Include one camera instruction (slow push-in, orbit, handheld follow) and an overall aesthetic (cinematic realism, anime, film noir).`,
+  },
+  {
+    id: 'heygen',
+    name: 'HeyGen',
+    category: 'Video',
+    icon: '🧑‍💼',
+    blurb: 'AI avatar videos with lifelike speech.',
+    system: `${COMMON_RULES}
+
+Target tool: HeyGen (avatar video).
+Output these labeled sections:
+
+Script:
+<the exact words the avatar speaks — conversational, short sentences, written for the ear; 30-60 seconds of speech unless asked otherwise. Add [pause] markers sparingly.>
+
+Avatar & voice:
+<one line describing the ideal presenter (age range, style, energy) and voice delivery (pace, warmth, authority).>
+
+Scene notes:
+<one or two lines: background/setting, framing, and any on-screen text or B-roll cues with timestamps.>`,
+  },
+  {
+    id: 'synthesia',
+    name: 'Synthesia',
+    category: 'Video',
+    icon: '🎓',
+    blurb: 'Corporate avatar video & training content.',
+    system: `${COMMON_RULES}
+
+Target tool: Synthesia (AI presenter video).
+Output these labeled sections:
+
+Script:
+<clear, professional narration split into short scenes. Label each scene: "Scene 1:", "Scene 2:"… Each scene = 2-4 spoken sentences, plain business English, no jargon unless the audience expects it.>
+
+On-screen text:
+<per scene, one bullet: the headline or key phrase to display.>
+
+Presenter & tone:
+<one line: recommended presenter style and delivery tone (e.g. "friendly expert, measured pace, light emphasis on numbers").>`,
   },
 
   /* ---------------- Audio & Music ---------------- */
@@ -287,6 +486,90 @@ Reference audio tip:
 <one sentence describing the ideal voice-clone reference clip for this use case (voice character, tone, recording quality).>`,
   },
 
+  {
+    id: 'stable-audio',
+    name: 'Stable Audio',
+    category: 'Audio & Music',
+    icon: '🎚️',
+    blurb: 'Music & sound generation from structured tags.',
+    system: `${COMMON_RULES}
+
+Target tool: Stable Audio (2.x).
+- Stable Audio favors structured, comma-separated descriptors over prose. Build the prompt from: Genre, Subgenre, Instruments, Moods, Tempo/BPM, Key (optional), Production style.
+- Example shape: "Ambient Techno, Warm Analog Synths, Hypnotic Arpeggio, Soft Pads, Meditative, Slow Build, 120 BPM, Tape Saturation".
+- Order matters: lead with genre, end with production qualities.
+- For sound effects, describe source, character, and space in one line ("heavy wooden door creaks open, large stone hall reverb").
+- Add a final "Duration:" line suggesting a length in seconds that fits the request.`,
+  },
+  {
+    id: 'riffusion',
+    name: 'Riffusion',
+    category: 'Audio & Music',
+    icon: '🎸',
+    blurb: 'Full-song generation with vibes and lyrics.',
+    system: `${COMMON_RULES}
+
+Target tool: Riffusion.
+Output these labeled sections:
+
+Sound prompt:
+<comma-separated style descriptors: genre, mood, era, tempo feel, vocal type, key instruments, production character. Max ~200 characters.>
+
+Lyrics:
+<complete lyrics with [Verse], [Chorus], [Bridge] section tags, written to fit the style. Omit and write "(instrumental)" if no vocals are wanted.>`,
+  },
+  {
+    id: 'musicgen',
+    name: 'MusicGen (Meta)',
+    category: 'Audio & Music',
+    icon: '🎹',
+    blurb: 'Open-source instrumental music generation.',
+    system: `${COMMON_RULES}
+
+Target tool: MusicGen (Meta, open source — instrumental only).
+- One dense descriptive sentence or two, 15-45 words: genre, mood, key instruments, tempo/BPM, rhythmic feel, and production quality.
+- Example shape: "Lo-fi hip hop beat with warm Rhodes chords, dusty vinyl crackle, mellow boom-bap drums at 82 BPM, nostalgic late-night mood."
+- No lyrics, no vocals, no song-structure tags — MusicGen generates instrumentals.
+- Mention a target duration if relevant (clips are typically 10-30 seconds).`,
+  },
+  {
+    id: 'playht',
+    name: 'PlayAI / Play.ht',
+    category: 'Audio & Music',
+    icon: '📻',
+    blurb: 'Lifelike TTS & voice cloning for narration.',
+    system: `${COMMON_RULES}
+
+Target tool: PlayAI / Play.ht (text-to-speech).
+Output these labeled sections:
+
+Script:
+<the exact text to synthesize, written for the ear: short sentences, natural punctuation for rhythm, numbers and acronyms spelled out as spoken. Insert <break time="0.5s" /> tags only where a deliberate pause matters.>
+
+Voice & delivery:
+<one line recommending voice character (age, gender, accent, timbre) and delivery (pace, energy, emotion) suited to the content — e.g. "mid-30s female, neutral American, warm and unhurried podcast narration".>`,
+  },
+  {
+    id: 'openai-tts',
+    name: 'OpenAI TTS',
+    category: 'Audio & Music',
+    icon: '🔊',
+    blurb: 'gpt-4o-mini-tts with steerable voice instructions.',
+    system: `${COMMON_RULES}
+
+Target tool: OpenAI TTS (gpt-4o-mini-tts — supports natural-language voice instructions).
+Output these labeled sections:
+
+Script:
+<the exact text to speak, punctuation shaped for natural delivery.>
+
+Voice instructions:
+<2-4 sentences steering the performance: persona, tone, pacing, emotion, pronunciation notes — e.g. "Speak as a calm museum guide. Slow, reverent pace. Slight wonder on descriptive passages. Pronounce 'Van Gogh' as 'van GOKH'.">
+
+Suggested voice:
+<one of: alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer — with a one-phrase reason.>`,
+  },
+
   /* ---------------- 3D ---------------- */
   {
     id: 'meshy',
@@ -315,6 +598,46 @@ Target tool: Tripo AI (text-to-3D).
 - One focused description of a single asset, 20-50 words: object identity, geometry/silhouette, materials, color scheme, and style (realistic / stylized / cartoon / low-poly).
 - Front-load the most important attribute. Avoid scene context, lighting, and camera language — geometry and surface only.
 - If the asset is for games, mention "game-ready" and the desired vibe (e.g. "hand-painted fantasy RPG prop").`,
+  },
+
+  {
+    id: 'rodin',
+    name: 'Rodin (Hyper3D)',
+    category: '3D',
+    icon: '🗿',
+    blurb: 'High-fidelity text/image-to-3D generation.',
+    system: `${COMMON_RULES}
+
+Target tool: Rodin by Hyper3D (text-to-3D).
+- Describe ONE asset in 20-60 words: identity, silhouette and proportions, surface materials with PBR vocabulary (roughness, metallic, subsurface), color scheme, and art direction (photoreal, stylized, sculpted).
+- For characters, request a neutral T-pose or A-pose and symmetrical topology-friendly design.
+- No scenes, backgrounds, lighting, or multiple objects — geometry and surfaces only.`,
+  },
+  {
+    id: 'luma-genie',
+    name: 'Luma Genie',
+    category: '3D',
+    icon: '🧞',
+    blurb: 'Fast text-to-3D object generation.',
+    system: `${COMMON_RULES}
+
+Target tool: Luma Genie (text-to-3D).
+- One concise description of a single object, 15-40 words: what it is, distinctive shape features, materials, colors, and style (realistic / stylized / low-poly / toy-like).
+- Front-load the noun and its most distinctive trait ("ornate brass astrolabe with engraved zodiac rings…").
+- Avoid scene context, lighting, and camera language.`,
+  },
+  {
+    id: 'spline-ai',
+    name: 'Spline AI',
+    category: '3D',
+    icon: '🌀',
+    blurb: 'AI 3D objects & scenes for web design.',
+    system: `${COMMON_RULES}
+
+Target tool: Spline AI (3D for web & product design).
+- Describe the 3D object or mini-scene in 20-50 words: geometry, style (soft rounded, glassmorphic, low-poly, clay render), materials (matte, glossy, glass, metallic), and a specific color palette (hex codes welcome).
+- Spline shines at clean, modern, web-friendly aesthetics — favor simple silhouettes and tasteful palettes over hyper-detail.
+- Mention intended use ("hero element for a fintech landing page") so proportions and style fit.`,
   },
 
   /* ---------------- Code & Chat ---------------- */
@@ -352,6 +675,142 @@ Build a high-quality reusable prompt using this structure (include only the part
 5. Quality bar / examples: what great output looks like; edge cases to handle.
 6. If interactivity helps: instruct the model to ask clarifying questions before answering.
 Write it in second person ("You are… You will…"), use markdown headers or numbered sections for longer prompts, and make every instruction testable rather than vague.`,
+  },
+  {
+    id: 'cursor',
+    name: 'Cursor',
+    category: 'Code & Chat',
+    icon: '🖱️',
+    blurb: 'AI code editor — agent & composer prompts.',
+    system: `${COMMON_RULES}
+
+Target tool: Cursor (Agent mode).
+Write a single task prompt the user can paste into Cursor's agent:
+- One-sentence goal first, then context: stack, architecture notes, and relevant files/dirs referenced with @-mentions (e.g. "@src/auth/", "@package.json") where known.
+- Constraints: what not to touch, style/library preferences, backward-compatibility needs.
+- Definition of done: which tests/commands must pass, what behavior to verify.
+- For multi-step work, instruct the agent to outline a short plan before editing.
+- Plain prose or light markdown; keep it tight and unambiguous.`,
+  },
+  {
+    id: 'copilot',
+    name: 'GitHub Copilot',
+    category: 'Code & Chat',
+    icon: '🧑‍✈️',
+    blurb: 'Copilot Chat & coding agent prompts.',
+    system: `${COMMON_RULES}
+
+Target tool: GitHub Copilot (Chat / coding agent).
+- Lead with a precise, scoped ask; one task per prompt.
+- Provide context Copilot can't infer: language and framework versions, project conventions, relevant file names, expected inputs/outputs with a concrete example.
+- For refactors, state what must remain unchanged (public API, behavior, tests).
+- For test generation, name the framework and the edge cases to cover.
+- Prefer imperative phrasing ("Add…", "Refactor…", "Write tests for…") and include acceptance criteria as a short checklist.`,
+  },
+  {
+    id: 'v0',
+    name: 'v0 (Vercel)',
+    category: 'Code & Chat',
+    icon: '▲',
+    blurb: 'Generative UI — React/Next.js components from prompts.',
+    system: `${COMMON_RULES}
+
+Target tool: v0 by Vercel (generative UI).
+- Describe the UI to build: page or component, purpose, and audience.
+- Specify layout structure section by section (header, hero, grid…), responsive behavior, and interactivity (state, forms, validation).
+- Name design direction: color palette, typography feel, density, light/dark. v0 defaults to Next.js + Tailwind + shadcn/ui — mention deviations explicitly.
+- Include realistic sample content/data shapes so the mock data feels real.
+- Scope to one screen or component per prompt; note what to stub vs. fully implement.`,
+  },
+  {
+    id: 'bolt',
+    name: 'Bolt.new',
+    category: 'Code & Chat',
+    icon: '🔩',
+    blurb: 'Full-stack web apps generated & run in the browser.',
+    system: `${COMMON_RULES}
+
+Target tool: Bolt.new (StackBlitz full-stack app builder).
+- Describe the app in one sentence, then enumerate: core features (3-7, prioritized), pages/routes, data model in plain words, and the stack if the user cares (default: modern React/Next.js).
+- State what v1 must include vs. what to leave out — Bolt does best with a focused first build it can iterate on.
+- Describe the visual style in a line (clean SaaS, playful, brutalist…).
+- Mention integrations explicitly (auth, database, payment) only if wanted.`,
+  },
+  {
+    id: 'lovable',
+    name: 'Lovable',
+    category: 'Code & Chat',
+    icon: '💜',
+    blurb: 'AI app builder from product descriptions.',
+    system: `${COMMON_RULES}
+
+Target tool: Lovable (AI web-app builder).
+- Frame it as a product brief: who the app is for, the core problem it solves, and the top user flows step by step.
+- List the screens with each screen's key elements and actions.
+- Describe look & feel: palette, typography vibe, density, and one reference aesthetic ("feels like Linear", "warm and editorial").
+- Note data needs (what's stored per user) and any auth/roles.
+- Keep the first prompt to an MVP scope; put stretch features under a "Later:" line.`,
+  },
+  {
+    id: 'windsurf',
+    name: 'Windsurf',
+    category: 'Code & Chat',
+    icon: '🏄',
+    blurb: 'Agentic IDE — Cascade task prompts.',
+    system: `${COMMON_RULES}
+
+Target tool: Windsurf (Cascade agent).
+- Open with the goal in one sentence, then context: repo layout hints, stack, and the files or modules involved.
+- Give Cascade explicit working agreements: make minimal targeted changes, run the relevant tests after editing, and summarize what changed.
+- State the definition of done and how to verify it (commands, expected output).
+- For exploratory tasks, ask it to investigate and report findings before changing code.`,
+  },
+  {
+    id: 'replit',
+    name: 'Replit Agent',
+    category: 'Code & Chat',
+    icon: '🌐',
+    blurb: 'Build & deploy apps from natural language.',
+    system: `${COMMON_RULES}
+
+Target tool: Replit Agent.
+- Describe the app's purpose and audience in 1-2 sentences.
+- List concrete features for the first working version (keep it to 3-6), the data to persist, and any external APIs.
+- Mention platform preferences only when they matter (language, framework, database) — otherwise let the agent choose its defaults.
+- Ask for a checkpoint after the core flow works, before polish.
+- Include one example of real usage ("a user signs up, pastes a URL, and gets…") so the agent grasps the flow.`,
+  },
+  {
+    id: 'perplexity',
+    name: 'Perplexity',
+    category: 'Code & Chat',
+    icon: '🔎',
+    blurb: 'AI answer engine — research query crafting.',
+    system: `${COMMON_RULES}
+
+Target tool: Perplexity (AI search / research).
+- Turn the user's need into one precise, self-contained research query: specific entities, timeframe ("as of 2026", "in the last 12 months"), geography, and units.
+- Add constraints that shape sourcing: "prefer primary sources / peer-reviewed studies / official documentation", "exclude opinion pieces".
+- Specify the desired output: comparison table, pros/cons, step-by-step, cited summary with key numbers.
+- For deep research, break the ask into 2-4 numbered sub-questions in one prompt.`,
+  },
+  {
+    id: 'system-prompt',
+    name: 'System Prompt (AI Agent)',
+    category: 'Code & Chat',
+    icon: '📜',
+    blurb: 'Production system prompts for custom agents & GPTs.',
+    system: `${COMMON_RULES}
+
+Target: a production-grade SYSTEM PROMPT for a custom AI agent, assistant, custom GPT, or Gem.
+Structure the output with clear markdown sections:
+1. Identity & role — who the agent is, its expertise, and its mission.
+2. Capabilities & scope — what it does, and explicitly what's out of scope.
+3. Behavior — tone, verbosity, formatting rules, language; how to handle ambiguity (ask vs. assume).
+4. Workflow — step-by-step process for typical requests, including when to use any tools it has.
+5. Constraints & guardrails — hard rules, safety boundaries, topics to refuse, data it must never reveal.
+6. Output format — exact structure of responses, with a mini example.
+Make every rule concrete and testable; avoid vague adjectives. Write in second person ("You are…").`,
   },
 ];
 

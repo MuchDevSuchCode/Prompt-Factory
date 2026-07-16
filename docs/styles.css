@@ -247,6 +247,16 @@ code, pre, kbd { font-family: "Cascadia Code", Consolas, "SF Mono", monospace; }
 
 .card-icon { font-size: 28px; margin-bottom: 8px; }
 .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card h3 .count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  vertical-align: 2px;
+}
 .card p { margin: 0; color: var(--dim); font-size: 14.5px; }
 .card ul {
   margin: 0;

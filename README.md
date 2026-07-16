@@ -6,7 +6,7 @@
   **AI-Powered Prompt Generation**
 
   A cross-platform desktop app that turns a plain-language idea into an expertly
-  engineered prompt for 20 popular AI tools — powered by your own local LLM or a
+  engineered prompt for 50 popular AI tools — powered by your own local LLM or a
   cloud API.
 
   ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2b6777)
@@ -31,12 +31,12 @@ generates a polished, ready-to-paste prompt using the LLM of your choice.
 
 ## Features
 
-- 🏭 **20 target services** with tool-specific prompt-engineering templates (see the full list below)
+- 🏭 **50 target services** with tool-specific prompt-engineering templates (see the full list below)
 - 🖥️ **Local inference first** — works out of the box with **Ollama**, **LM Studio**, and **llama.cpp server**; your ideas never leave your network
 - ☁️ **Cloud APIs** — **Claude (Anthropic)**, **GPT (OpenAI)**, and **Gemini (Google)** with live model-list fetching
 - ⚡ **Streaming output** with a stop button and a Retry action
 - 🎚️ **Detail control** — concise / standard / detailed results
-- 🔍 **Searchable catalog** grouped by category (Image, Video, Audio & Music, 3D, Code & Chat)
+- 🔍 **Searchable catalog** grouped by category (Image, Video, Audio & Music, 3D, Code & Chat), plus a **full-page service browser** (⊞) with its own search bar and by-type / A–Z ordering
 - 🗂️ **Prompt library** — save results, copy or export them later, export the whole library as JSON
 - 📤 **Export** any prompt as `.txt`, `.md`, or `.json`
 - 📊 **Status bar** showing hostname, active provider, current model, and live connection state
@@ -47,11 +47,11 @@ generates a polished, ready-to-paste prompt using the LLM of your choice.
 
 | Category | Services |
 |---|---|
-| **Image** | Midjourney · Nano Banana (Gemini) · DALL·E / GPT Image · Stable Diffusion · ComfyUI · FLUX · Ideogram |
-| **Video** | Sora · Runway · Kling AI · Luma Dream Machine · Pika |
-| **Audio & Music** | Suno · Udio · ElevenLabs · Chatterbox TTS |
-| **3D** | Meshy · Tripo AI |
-| **Code & Chat** | Claude Code · ChatGPT / GPT |
+| **Image** (14) | Midjourney · Nano Banana (Gemini) · DALL·E / GPT Image · Stable Diffusion · ComfyUI · FLUX · Ideogram · Leonardo AI · Adobe Firefly · Recraft · Krea AI · Playground · Microsoft Designer · Seedream |
+| **Video** (11) | Sora · Runway · Kling AI · Luma Dream Machine · Pika · Veo (Google) · Hailuo (MiniMax) · Wan (Alibaba) · Hunyuan Video · HeyGen · Synthesia |
+| **Audio & Music** (9) | Suno · Udio · ElevenLabs · Chatterbox TTS · Stable Audio · Riffusion · MusicGen (Meta) · PlayAI / Play.ht · OpenAI TTS |
+| **3D** (5) | Meshy · Tripo AI · Rodin (Hyper3D) · Luma Genie · Spline AI |
+| **Code & Chat** (11) | Claude Code · ChatGPT / GPT · Cursor · GitHub Copilot · v0 (Vercel) · Bolt.new · Lovable · Windsurf · Replit Agent · Perplexity · System Prompt (AI Agent) |
 
 Each service has a hand-tuned system prompt that knows its conventions — e.g.
 Stable Diffusion gets positive *and* negative prompts, ComfyUI adds suggested
@@ -110,7 +110,8 @@ Open **⚙️ Settings** (bottom of the sidebar):
 
 ### Generate your first prompt
 
-1. Pick a service from the sidebar — use the search box to filter.
+1. Pick a service from the sidebar — use the search box to filter, or click **⊞**
+   to browse all services full-page with search and by-type / A–Z ordering.
 2. Describe what you want in plain language.
 3. Choose a detail level and click **Generate Prompt** (or press
    <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>).

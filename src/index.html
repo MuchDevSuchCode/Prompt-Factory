@@ -20,6 +20,7 @@
 
       <div class="search-wrap">
         <input id="search" type="search" placeholder="Search services…" autocomplete="off" spellcheck="false" />
+        <button id="btn-browse" class="icon-btn" title="Browse all services (full page)">⊞</button>
       </div>
 
       <nav id="service-list" aria-label="Services"></nav>
@@ -86,6 +87,22 @@
           <img src="../assets/logo.png" alt="" />
           <p>Choose a service, describe your idea, and Prompt Factory will engineer the prompt for you.</p>
         </div>
+      </section>
+
+      <!-- Service browser view -->
+      <section id="view-browser" class="view" hidden>
+        <header class="view-header">
+          <h2>⊞ All Services <span id="browser-count" class="count-badge"></span></h2>
+          <button id="btn-close-browser" class="chip-btn">✕ Close</button>
+        </header>
+        <div class="browser-controls">
+          <input id="browser-search" type="search" placeholder="Search services…" autocomplete="off" spellcheck="false" />
+          <div class="sort-toggle" role="group" aria-label="Order services">
+            <button id="sort-category" class="chip-btn active" title="Group by category">By type</button>
+            <button id="sort-alpha" class="chip-btn" title="Sort alphabetically">A–Z</button>
+          </div>
+        </div>
+        <div id="browser-grid"></div>
       </section>
 
       <!-- Library view -->
