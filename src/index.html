@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:;" />
+  <title>Prompt Factory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ============ Sidebar ============ -->
+    <aside id="sidebar">
+      <div class="brand">
+        <img src="../assets/logo.png" alt="Prompt Factory logo" class="brand-logo" />
+        <div class="brand-text">
+          <h1>Prompt Factory</h1>
+          <p>AI-Powered Prompt Generation</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search services…" autocomplete="off" spellcheck="false" />
+      </div>
+
+      <nav id="service-list" aria-label="Services"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-library" class="ghost-btn" title="Saved prompts">
+          <span class="btn-icon">🗂️</span> Library <span id="library-count" class="count-badge"></span>
+        </button>
+        <button id="btn-settings" class="ghost-btn" title="Settings">
+          <span class="btn-icon">⚙️</span> Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <main id="main">
+      <!-- Generator view -->
+      <section id="view-generator" class="view">
+        <header id="service-header">
+          <div class="service-icon" id="svc-icon">🎨</div>
+          <div>
+            <h2 id="svc-name">Select a service</h2>
+            <p id="svc-blurb">Pick a target tool from the sidebar to get started.</p>
+          </div>
+        </header>
+
+        <div class="input-panel">
+          <label for="idea">Describe what you want</label>
+          <textarea id="idea" rows="4"
+            placeholder="e.g. A cozy cyberpunk ramen shop at night, rain outside, neon reflections…"
+            spellcheck="true"></textarea>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <label class="inline-label" for="detail">Detail</label>
+              <select id="detail">
+                <option value="concise">Concise</option>
+                <option value="standard" selected>Standard</option>
+                <option value="detailed">Detailed</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-cancel" class="secondary-btn" hidden>Stop</button>
+              <button id="btn-generate" class="primary-btn" disabled>
+                <span class="btn-icon">⚙️</span> Generate Prompt
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="output-panel" id="output-panel" hidden>
+          <div class="output-head">
+            <span class="output-title">Generated prompt</span>
+            <div class="output-actions">
+              <button id="btn-copy" class="chip-btn" title="Copy to clipboard">📋 Copy</button>
+              <button id="btn-save" class="chip-btn" title="Save to library">💾 Save</button>
+              <button id="btn-export" class="chip-btn" title="Export to file">📤 Export</button>
+              <button id="btn-regen" class="chip-btn" title="Regenerate">🔄 Retry</button>
+            </div>
+          </div>
+          <pre id="output" class="output-body"></pre>
+        </div>
+
+        <div id="empty-hint" class="empty-hint">
+          <img src="../assets/logo.png" alt="" />
+          <p>Choose a service, describe your idea, and Prompt Factory will engineer the prompt for you.</p>
+        </div>
+      </section>
+
+      <!-- Library view -->
+      <section id="view-library" class="view" hidden>
+        <header class="view-header">
+          <h2>🗂️ Prompt Library</h2>
+          <div>
+            <button id="btn-export-library" class="chip-btn">📤 Export all (JSON)</button>
+            <button id="btn-close-library" class="chip-btn">✕ Close</button>
+          </div>
+        </header>
+        <div id="library-list" class="library-list"></div>
+      </section>
+
+      <!-- Status bar -->
+      <footer id="statusbar">
+        <span class="status-item" id="status-host" title="Hostname">🖥️ —</span>
+        <span class="status-sep"></span>
+        <span class="status-item" id="status-provider" title="Inference provider">—</span>
+        <span class="status-sep"></span>
+        <span class="status-item" id="status-model" title="Current model">—</span>
+        <span class="status-right">
+          <span class="status-dot" id="status-dot" title="Connection status"></span>
+          <span id="status-conn">unknown</span>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ============ Settings modal ============ -->
+  <dialog id="settings-modal">
+    <form method="dialog" class="settings-form">
+      <header class="modal-head">
+        <h2>⚙️ Settings</h2>
+        <button value="cancel" class="chip-btn" formnovalidate>✕</button>
+      </header>
+
+      <div class="settings-grid">
+        <label for="set-theme">Theme</label>
+        <select id="set-theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+
+        <label for="set-provider">Provider</label>
+        <select id="set-provider">
+          <optgroup label="Local inference">
+            <option value="ollama">Ollama</option>
+            <option value="lmstudio">LM Studio</option>
+            <option value="llamacpp">llama.cpp (server)</option>
+          </optgroup>
+          <optgroup label="Cloud APIs">
+            <option value="anthropic">Claude (Anthropic)</option>
+            <option value="openai">GPT (OpenAI)</option>
+            <option value="gemini">Gemini (Google)</option>
+          </optgroup>
+        </select>
+
+        <label for="set-baseurl" id="lbl-baseurl">Server URL</label>
+        <input id="set-baseurl" type="text" spellcheck="false" placeholder="http://localhost:11434" />
+
+        <label for="set-apikey" id="lbl-apikey">API key</label>
+        <input id="set-apikey" type="password" spellcheck="false" placeholder="sk-…" />
+
+        <label for="set-model">Model</label>
+        <div class="model-row">
+          <select id="set-model"></select>
+          <input id="set-model-custom" type="text" placeholder="or type a model id" spellcheck="false" />
+          <button type="button" id="btn-refresh-models" class="chip-btn" title="Fetch model list">🔄</button>
+        </div>
+      </div>
+
+      <p id="settings-status" class="settings-status"></p>
+
+      <footer class="modal-foot">
+        <button type="button" id="btn-test-conn" class="secondary-btn">Test connection</button>
+        <button value="save" id="btn-save-settings" class="primary-btn">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast-wrap"></div>
+
+  <script src="services.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
