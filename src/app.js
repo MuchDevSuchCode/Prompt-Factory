@@ -366,6 +366,47 @@ async function exportLibrary() {
   if (res.ok) toast(`Exported to ${res.filePath}`, 'ok');
 }
 
+/* ---------------- Model picker ---------------- */
+
+let modelPickerToken = 0;
+
+function fillModelPicker(models) {
+  const sel = $('#model-picker');
+  const { cfg } = currentProviderCfg();
+  sel.innerHTML = '';
+  const list = [...new Set([...(models || []), ...(cfg.model ? [cfg.model] : [])])];
+  if (!list.length) {
+    sel.appendChild(new Option('no models found', '', true, true));
+    sel.disabled = true;
+    return;
+  }
+  sel.disabled = false;
+  for (const m of list.sort((a, b) => a.localeCompare(b))) sel.appendChild(new Option(m, m));
+  sel.value = cfg.model && list.includes(cfg.model) ? cfg.model : list[0];
+}
+
+async function populateModelPicker() {
+  const token = ++modelPickerToken;
+  const { pid, cfg } = currentProviderCfg();
+  // show the saved model immediately while the list loads
+  fillModelPicker([]);
+  if (!LOCAL_PROVIDERS.has(pid) && !cfg.apiKey) return;
+  const res = await window.api.listModels(pid, cfg);
+  if (token !== modelPickerToken) return; // provider changed mid-fetch
+  if (res.ok) fillModelPicker(res.models);
+}
+
+async function onModelPicked(value) {
+  if (!value) return;
+  const pid = state.settings.provider;
+  state.settings = await window.api.setSettings({
+    providers: { [pid]: { model: value } },
+  });
+  updateStatusBar();
+  checkConnection(true);
+  toast(`Model set to ${value}`, 'ok');
+}
+
 /* ---------------- Status bar ---------------- */
 
 function setStatusDot(kind, label) {
@@ -485,6 +526,7 @@ async function saveSettingsFromModal() {
   });
   applyTheme();
   updateStatusBar();
+  populateModelPicker();
   checkConnection();
   toast('Settings saved.', 'ok');
 }
@@ -496,6 +538,12 @@ function bindEvents() {
   $('#idea').addEventListener('input', updateGenerateEnabled);
   $('#idea').addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') startGeneration();
+  });
+
+  $('#model-picker').addEventListener('change', (e) => onModelPicked(e.target.value));
+  $('#btn-reload-models').addEventListener('click', () => {
+    populateModelPicker();
+    toast('Refreshing model list…');
   });
 
   $('#btn-generate').addEventListener('click', startGeneration);
@@ -547,6 +595,7 @@ async function init() {
   bindEvents();
   updateStatusBar();
   updateLibraryCount();
+  populateModelPicker();
   checkConnection();
 }
 

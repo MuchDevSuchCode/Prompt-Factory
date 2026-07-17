@@ -36,6 +36,7 @@ generates a polished, ready-to-paste prompt using the LLM of your choice.
 - ☁️ **Cloud APIs** — **Claude (Anthropic)**, **GPT (OpenAI)**, and **Gemini (Google)** with live model-list fetching
 - ⚡ **Streaming output** with a stop button and a Retry action
 - 🎚️ **Detail control** — concise / standard / detailed results
+- 🔀 **Model pulldown** right in the toolbar — switch the active model without opening Settings, with one-click list refresh (↻)
 - 🔍 **Searchable catalog** grouped by category (Image, Video, Audio & Music, 3D, Code & Chat), plus a **full-page service browser** (⊞) with its own search bar and by-type / A–Z ordering
 - 🗂️ **Prompt library** — save results, copy or export them later, export the whole library as JSON
 - 📤 **Export** any prompt as `.txt`, `.md`, or `.json`
@@ -64,9 +65,13 @@ Chatterbox TTS includes `exaggeration`/`cfg_weight` recommendations.
 |---|---|
 | ![Dark theme](docs/images/screenshot-dark.png) | ![Light theme](docs/images/screenshot-light.png) |
 
-| Prompt library | Settings |
+| Service browser | Prompt library |
 |---|---|
-| ![Library](docs/images/screenshot-library.png) | ![Settings](docs/images/screenshot-settings.png) |
+| ![Service browser](docs/images/screenshot-browser.png) | ![Library](docs/images/screenshot-library.png) |
+
+| Settings |
+|---|
+| ![Settings](docs/images/screenshot-settings.png) |
 
 ## Getting started
 
@@ -113,8 +118,9 @@ Open **⚙️ Settings** (bottom of the sidebar):
 1. Pick a service from the sidebar — use the search box to filter, or click **⊞**
    to browse all services full-page with search and by-type / A–Z ordering.
 2. Describe what you want in plain language.
-3. Choose a detail level and click **Generate Prompt** (or press
-   <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>).
+3. Pick a detail level and, if you like, switch the model straight from the
+   toolbar pulldown (↻ refreshes the list from your provider), then click
+   **Generate Prompt** (or press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd>).
 4. Watch the prompt stream in, then **📋 Copy**, **💾 Save** to the library, or
    **📤 Export** it to a file.
 

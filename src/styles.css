@@ -295,6 +295,13 @@ html, body {
 
 .inline-label { font-size: 12.5px; color: var(--text-dim); }
 
+#model-picker {
+  max-width: 300px;
+  min-width: 140px;
+  text-overflow: ellipsis;
+}
+.toolbar .icon-btn { width: 32px; padding: 6px 0; font-size: 14px; }
+
 select, input[type="text"], input[type="password"], input[type="search"] {
   font-family: inherit;
   font-size: 13px;
